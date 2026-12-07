@@ -1,0 +1,6 @@
+{
+  "name": "Acadex",
+  "description": "Modern interactive technical quiz web application with timed challenges, practice explanations, and detailed performance review.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,763 @@
+[
+  {
+    "id": "web-01",
+    "category": "web-development",
+    "difficulty": "Easy",
+    "question": "Which HTTP status code specifically indicates that a client must authenticate itself to get the requested response?",
+    "options": [
+      "401 Unauthorized",
+      "403 Forbidden",
+      "404 Not Found",
+      "409 Conflict"
+    ],
+    "correctAnswerIndex": 0,
+    "hint": "Think about missing credentials versus lacking permission after authentication.",
+    "explanation": "401 Unauthorized means the request lacks valid authentication credentials. By contrast, 403 Forbidden means the server understands who the client is but refuses access."
+  },
+  {
+    "id": "web-02",
+    "category": "web-development",
+    "difficulty": "Easy",
+    "question": "In CSS Grid, which unit distributes remaining free space proportionally across grid tracks?",
+    "options": [
+      "rem",
+      "fr",
+      "ch",
+      "vmin"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "Its name is short for 'fraction'.",
+    "explanation": "The fr (fractional) unit allocates a fraction of leftover space inside the grid container after fixed-size tracks and grid gaps are subtracted."
+  },
+  {
+    "id": "web-03",
+    "category": "web-development",
+    "difficulty": "Easy",
+    "question": "Which HTML attribute downloads a `<script>` in parallel with HTML parsing and executes it in document order after parsing finishes?",
+    "options": [
+      "async",
+      "defer",
+      "nomodule",
+      "preload"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "Unlike async, this attribute preserves script tag order and waits for the DOM to be parsed.",
+    "explanation": "The defer attribute fetches scripts asynchronously without blocking HTML parsing and runs them in document order right before DOMContentLoaded."
+  },
+  {
+    "id": "web-04",
+    "category": "web-development",
+    "difficulty": "Medium",
+    "question": "What will be logged to the console when this JavaScript snippet executes?",
+    "codeSnippet": "console.log('1');\nsetTimeout(() => console.log('2'), 0);\nPromise.resolve().then(() => console.log('3'));\nconsole.log('4');",
+    "options": [
+      "1, 2, 3, 4",
+      "1, 4, 2, 3",
+      "1, 4, 3, 2",
+      "1, 3, 4, 2"
+    ],
+    "correctAnswerIndex": 2,
+    "hint": "Microtasks (Promises) always drain before macrotasks (setTimeout).",
+    "explanation": "Synchronous logs ('1', '4') run first. Then the runtime drains the microtask queue ('3') before executing the next macrotask ('2')."
+  },
+  {
+    "id": "web-05",
+    "category": "web-development",
+    "difficulty": "Medium",
+    "question": "Why does React require a stable, unique `key` prop when rendering dynamic lists?",
+    "options": [
+      "To automatically memoize every child component's props",
+      "To expose element indices to CSS nth-child selectors",
+      "To track which items changed, moved, or unmounted during reconciliation",
+      "To prevent JSX syntax errors during TypeScript compilation"
+    ],
+    "correctAnswerIndex": 2,
+    "hint": "It helps React's diffing algorithm match elements across re-renders.",
+    "explanation": "React uses keys during reconciliation to match list items across renders, preserving component state and avoiding unnecessary DOM node recreation."
+  },
+  {
+    "id": "web-06",
+    "category": "web-development",
+    "difficulty": "Medium",
+    "question": "Which CORS response headers are required for a browser on `https://app.example.com` to read a cross-origin response carrying cookies?",
+    "options": [
+      "Access-Control-Allow-Origin: *",
+      "Access-Control-Allow-Origin: https://app.example.com and Access-Control-Allow-Credentials: true",
+      "Cross-Origin-Resource-Policy: same-origin",
+      "Vary: Origin without Access-Control-Allow-Origin"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "Browsers forbid wildcard origins whenever credentials are included.",
+    "explanation": "Wildcard '*' is disallowed for credentialed requests. The server must return the exact allowed origin paired with Access-Control-Allow-Credentials: true."
+  },
+  {
+    "id": "web-07",
+    "category": "web-development",
+    "difficulty": "Medium",
+    "question": "What is the primary performance benefit of applying `contain: layout paint` to a self-contained widget?",
+    "options": [
+      "It forces GPU compositing on every child text node",
+      "It isolates layout and paint calculations so updates inside do not trigger full-document reflows",
+      "It disables pointer events outside the element bounds",
+      "It converts inline elements into grid containers automatically"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "It creates a boundary that limits how far browser rendering work propagates.",
+    "explanation": "CSS containment tells the browser that changes inside the widget cannot affect layout or paint outside its box, shrinking reflow scope."
+  },
+  {
+    "id": "web-08",
+    "category": "web-development",
+    "difficulty": "Hard",
+    "question": "With `Cache-Control: max-age=60, stale-while-revalidate=300`, what happens if a browser requests the resource 120 seconds after caching?",
+    "options": [
+      "The browser blocks rendering and waits for a synchronous origin fetch",
+      "The browser serves the cached response immediately and refreshes it asynchronously in the background",
+      "The browser discards the cache entry as permanently expired",
+      "The browser throws a network timeout error"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "120 seconds is past max-age (60s) but still inside the 300-second grace window.",
+    "explanation": "Because 120s falls within the stale-while-revalidate window after max-age expires, the stale response renders immediately while a background fetch updates the cache."
+  },
+  {
+    "id": "web-09",
+    "category": "web-development",
+    "difficulty": "Hard",
+    "question": "Which Core Web Vitals metric quantifies unexpected movement of visible layout elements during a page's lifespan?",
+    "options": [
+      "INP (Interaction to Next Paint)",
+      "LCP (Largest Contentful Paint)",
+      "CLS (Cumulative Layout Shift)",
+      "TTFB (Time to First Byte)"
+    ],
+    "correctAnswerIndex": 2,
+    "hint": "Look for the metric focused on visual stability rather than speed or latency.",
+    "explanation": "Cumulative Layout Shift (CLS) measures unexpected layout jumps of visible elements, whereas LCP tracks loading and INP tracks input responsiveness."
+  },
+  {
+    "id": "web-10",
+    "category": "web-development",
+    "difficulty": "Hard",
+    "question": "In React 18+, what problem does `useSyncExternalStore` prevent that a naive `useEffect` subscription can suffer from?",
+    "options": [
+      "Memory leaks when unmounting pure components",
+      "UI tearing during concurrent rendering when external state mutates mid-render",
+      "Missing dependency warnings in ESLint",
+      "Automatic serialization failures in JSON.stringify"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "Concurrent React can pause and resume rendering across multiple components reading the same store.",
+    "explanation": "useSyncExternalStore reads external store snapshots synchronously and consistently so different parts of a concurrent render never display mismatched state versions."
+  },
+
+  {
+    "id": "py-01",
+    "category": "python-dsa",
+    "difficulty": "Easy",
+    "question": "What is the average-case time complexity of checking whether a key exists in a Python `dict` (`key in my_dict`)?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n log n)"
+    ],
+    "correctAnswerIndex": 0,
+    "hint": "Python dictionaries are backed by open-addressed hash tables.",
+    "explanation": "Hashing the key maps directly to a table slot in O(1) average time, independent of how many items the dictionary holds."
+  },
+  {
+    "id": "py-02",
+    "category": "python-dsa",
+    "difficulty": "Easy",
+    "question": "Which structure in Python's `collections` module supports O(1) appends and pops from both the left and right ends?",
+    "options": [
+      "list",
+      "deque",
+      "namedtuple",
+      "Counter"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "Its name stands for double-ended queue.",
+    "explanation": "collections.deque uses a doubly-linked list of fixed blocks, providing O(1) appendleft and popleft, whereas list.pop(0) shifts elements in O(n)."
+  },
+  {
+    "id": "py-03",
+    "category": "python-dsa",
+    "difficulty": "Easy",
+    "question": "What does the following Python expression evaluate to?",
+    "codeSnippet": "items = [False]\nprint(bool(items), len(items))",
+    "options": [
+      "False 0",
+      "False 1",
+      "True 1",
+      "Raises TypeError"
+    ],
+    "correctAnswerIndex": 2,
+    "hint": "Python determines the truthiness of a container by whether it is empty, not by inspecting its contents.",
+    "explanation": "Any non-empty Python list is truthy even if its sole element is False, so bool([False]) evaluates to True and len([False]) is 1."
+  },
+  {
+    "id": "py-04",
+    "category": "python-dsa",
+    "difficulty": "Medium",
+    "question": "What will this Python snippet print on the second call?",
+    "codeSnippet": "def append_val(v, bucket=[]):\n    bucket.append(v)\n    return bucket\n\nappend_val(1)\nprint(append_val(2))",
+    "options": [
+      "[2]",
+      "[1, 2]",
+      "[2, 1]",
+      "Raises UnboundLocalError"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "Default mutable arguments are evaluated once when the function is defined, not on every call.",
+    "explanation": "Because bucket=[] is created once at def time, both calls mutate the exact same list object, printing [1, 2]. Use bucket=None as the safe idiom."
+  },
+  {
+    "id": "py-05",
+    "category": "python-dsa",
+    "difficulty": "Medium",
+    "question": "Which tree traversal visits all nodes of a Binary Search Tree (BST) in non-decreasing sorted order?",
+    "options": [
+      "Pre-order traversal",
+      "In-order traversal",
+      "Post-order traversal",
+      "Breadth-first level order"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "Left subtree, then root, then right subtree.",
+    "explanation": "In-order traversal visits smaller left children before the parent and larger right children afterward, emitting BST keys in sorted ascending order."
+  },
+  {
+    "id": "py-06",
+    "category": "python-dsa",
+    "difficulty": "Medium",
+    "question": "Which sorting algorithm powers Python's built-in `sorted()` and `list.sort()`?",
+    "options": [
+      "Randomized Quicksort",
+      "Timsort (hybrid of Merge Sort and Insertion Sort)",
+      "Heapsort",
+      "Counting Sort"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "Named after Tim Peters, it exploits existing sorted runs in real-world data.",
+    "explanation": "Timsort is a stable, adaptive hybrid of Merge Sort and Insertion Sort that achieves O(n) best-case time on partially ordered sequences."
+  },
+  {
+    "id": "py-07",
+    "category": "python-dsa",
+    "difficulty": "Medium",
+    "question": "Using a binary min-heap (`heapq`) on a connected graph with V vertices and E edges, what is Dijkstra's standard time complexity?",
+    "options": [
+      "O(V + E)",
+      "O((V + E) log V)",
+      "O(V^3)",
+      "O(V * E)"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "Every edge relaxation can push onto a heap whose operations cost log V.",
+    "explanation": "Each vertex is popped once and each edge triggers at most one heap push/update, yielding O((V + E) log V) complexity."
+  },
+  {
+    "id": "py-08",
+    "category": "python-dsa",
+    "difficulty": "Hard",
+    "question": "Which pair of optimizations gives Disjoint Set Union (Union-Find) an amortized complexity of O(α(n)) per operation?",
+    "options": [
+      "Binary lifting and lazy propagation",
+      "Path compression and union by rank/size",
+      "Red-black rotation and tail recursion",
+      "Prefix sums and sliding window"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "One flattens lookup chains on find(), and the other keeps trees shallow on union().",
+    "explanation": "Path compression rewires visited nodes directly to the root, and union by rank/size attaches the smaller tree under the larger—achieving inverse Ackermann O(α(n)) time."
+  },
+  {
+    "id": "py-09",
+    "category": "python-dsa",
+    "difficulty": "Hard",
+    "question": "What does CPython's Global Interpreter Lock (GIL) primarily restrict?",
+    "options": [
+      "Multiple OS processes from running on separate CPU cores",
+      "Multiple threads within a single process from executing Python bytecode simultaneously",
+      "Asyncio coroutines from awaiting network sockets",
+      "Reference counting inside C extensions"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "It guards interpreter object structures inside one process across OS threads.",
+    "explanation": "The GIL allows only one thread per process to execute Python bytecode at a time, limiting CPU-bound threads, while multiprocessing and blocking I/O bypass it."
+  },
+  {
+    "id": "py-10",
+    "category": "python-dsa",
+    "difficulty": "Hard",
+    "question": "Why is `(x * x for x in range(10**7))` strongly preferred over `[x * x for x in range(10**7)]` inside `sum(...)`?",
+    "options": [
+      "Generator expressions automatically run in parallel across CPU cores",
+      "A generator yields values lazily in O(1) memory instead of allocating a 10-million-element list",
+      "List comprehensions cannot perform arithmetic inside loops",
+      "Generators cache results permanently on disk"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "Think about parentheses vs. square brackets and peak RAM allocation.",
+    "explanation": "A generator expression produces one squared value at a time on demand in constant memory, whereas a list comprehension materializes the entire array upfront."
+  },
+
+  {
+    "id": "ai-01",
+    "category": "artificial-intelligence",
+    "difficulty": "Easy",
+    "question": "Why do supervised ML workflows evaluate models on a held-out validation or test set unseen during training?",
+    "options": [
+      "To increase gradient descent batch size",
+      "To measure generalization to new inputs rather than memorization of training noise",
+      "To automatically label missing target columns",
+      "To normalize numerical columns to zero mean"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "High training accuracy alone cannot tell you if a model overfit.",
+    "explanation": "Evaluating on unseen data tests whether the model learned true underlying patterns instead of memorizing training examples."
+  },
+  {
+    "id": "ai-02",
+    "category": "artificial-intelligence",
+    "difficulty": "Easy",
+    "question": "Which neural network component prevents stacked dense layers from collapsing mathematically into a single linear transformation?",
+    "options": [
+      "Batch normalization",
+      "Non-linear activation functions (e.g., ReLU or GELU)",
+      "L2 weight decay",
+      "Input shuffling"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "Two linear matrix multiplications multiplied together are still linear unless something bends the output.",
+    "explanation": "Non-linear activations between layers enable neural networks to approximate arbitrary non-linear functions and complex decision boundaries."
+  },
+  {
+    "id": "ai-03",
+    "category": "artificial-intelligence",
+    "difficulty": "Easy",
+    "question": "What does lowering the `temperature` parameter (e.g., from 1.0 to 0.1) do during LLM token sampling?",
+    "options": [
+      "Reduces GPU memory bandwidth consumption",
+      "Sharpens the probability distribution toward the highest-probability tokens for more deterministic outputs",
+      "Doubles the maximum context window length",
+      "Disables positional encodings across attention heads"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "Lower temperature makes the model more conservative and predictable.",
+    "explanation": "Dividing logits by a small temperature amplifies differences between top candidates and suppresses low-probability tokens."
+  },
+  {
+    "id": "ai-04",
+    "category": "artificial-intelligence",
+    "difficulty": "Medium",
+    "question": "In Retrieval-Augmented Generation (RAG), why are document chunks converted into dense vector embeddings?",
+    "options": [
+      "To compress text losslessly into binary archives",
+      "To retrieve passages by semantic meaning even when exact keywords differ",
+      "To fine-tune the LLM weights on every search query",
+      "To enforce strict alphabetical indexing"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "Think about matching 'car' and 'automobile' without exact string matching.",
+    "explanation": "Embedding models place semantically similar concepts near each other in vector space, enabling cosine/inner-product retrieval beyond literal keyword overlap."
+  },
+  {
+    "id": "ai-05",
+    "category": "artificial-intelligence",
+    "difficulty": "Medium",
+    "question": "Why is raw classification accuracy misleading on a fraud dataset where only 0.5% of transactions are fraudulent?",
+    "options": [
+      "Accuracy cannot be calculated for binary targets",
+      "A trivial classifier predicting 'not fraud' everywhere gets 99.5% accuracy while missing 100% of fraud",
+      "Accuracy penalizes true positives more than false positives",
+      "Accuracy ignores class thresholds even on balanced data"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "What score does a model get if it simply predicts the majority class for every single row?",
+    "explanation": "Under severe class imbalance, precision, recall, F1-score, or PR-AUC reveal actual detection quality far better than raw accuracy."
+  },
+  {
+    "id": "ai-06",
+    "category": "artificial-intelligence",
+    "difficulty": "Medium",
+    "question": "What training failure do residual (skip) connections in ResNets and Transformers primarily solve?",
+    "options": [
+      "Vanishing gradients and degradation in very deep networks",
+      "Out-of-vocabulary token splits",
+      "Data leakage across cross-validation folds",
+      "Integer overflow in softmax normalization"
+    ],
+    "correctAnswerIndex": 0,
+    "hint": "Adding `x + F(x)` gives backpropagation an unimpeded gradient highway.",
+    "explanation": "Skip connections provide an identity path for gradients to flow backward across dozens or hundreds of layers without decaying exponentially."
+  },
+  {
+    "id": "ai-07",
+    "category": "artificial-intelligence",
+    "difficulty": "Medium",
+    "question": "In Transformer scaled dot-product attention, why is `QKᵀ` divided by `√d_k` before softmax?",
+    "codeSnippet": "Attention(Q, K, V) = softmax((Q @ K.T) / math.sqrt(d_k)) @ V",
+    "options": [
+      "To enforce symmetric attention weights between tokens",
+      "To prevent large dot-product magnitudes from pushing softmax into flat regions with tiny gradients",
+      "To reduce attention complexity from O(n²) to O(n)",
+      "To zero out future causal tokens"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "As vector dimension d_k increases, the variance of dot products grows linearly with d_k.",
+    "explanation": "Scaling by 1/√d_k keeps dot-product variance near 1 regardless of head dimension, preventing softmax saturation and vanishing attention gradients."
+  },
+  {
+    "id": "ai-08",
+    "category": "artificial-intelligence",
+    "difficulty": "Hard",
+    "question": "How does LoRA (Low-Rank Adaptation) fine-tune a multi-billion-parameter LLM with a fraction of the VRAM?",
+    "options": [
+      "It permanently prunes 90% of attention heads before training",
+      "It freezes base weights and optimizes small pairs of low-rank decomposition matrices (BA) alongside them",
+      "It replaces backpropagation with evolutionary search",
+      "It trains only the tokenizer embedding table"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "Instead of updating a dense d×d matrix, it learns two thin matrices d×r and r×d where r ≪ d.",
+    "explanation": "LoRA keeps pretrained weights frozen and approximates updates ΔW = BA with tiny rank-r matrices, drastically slashing trainable parameters and optimizer state memory."
+  },
+  {
+    "id": "ai-09",
+    "category": "artificial-intelligence",
+    "difficulty": "Hard",
+    "question": "During autoregressive LLM generation, what does the KV Cache optimize?",
+    "options": [
+      "Long-term user memory persisted across separate browser sessions",
+      "Reusing previously computed Key and Value tensors so each new token avoids recomputing past attention projections",
+      "Quantizing model weights from FP16 to INT4 at startup",
+      "Deduplicating repeated training documents"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "In causal decoding, earlier tokens' Keys and Values never change when a new token is appended.",
+    "explanation": "Caching past Key and Value projections reduces per-token decoding computation from O(n²) recomputation over the whole prefix to O(n)."
+  },
+  {
+    "id": "ai-10",
+    "category": "artificial-intelligence",
+    "difficulty": "Hard",
+    "question": "In the bias-variance tradeoff, what happens as model capacity increases far past the true complexity of the data?",
+    "options": [
+      "Both bias and variance drop steadily to zero",
+      "Bias decreases while variance increases, causing overfitting to dataset noise",
+      "Variance decreases while bias increases, causing underfitting",
+      "Training loss climbs while validation loss drops"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "Over-parameterized models without enough regularization become hypersensitive to the specific training sample.",
+    "explanation": "High-capacity models easily fit training points (low bias) but fluctuate heavily across different samples of noisy data (high variance)."
+  },
+
+  {
+    "id": "java-01",
+    "category": "java-fullstack",
+    "difficulty": "Easy",
+    "question": "In Java, why is `\"hello\".equals(input)` preferred over `input.equals(\"hello\")` when `input` may be `null`?",
+    "options": [
+      "String literals use faster CPU instructions",
+      "Calling `.equals` on a non-null literal safely returns `false` instead of throwing a `NullPointerException`",
+      "`input.equals` performs case-insensitive matching by default",
+      "The JVM refuses to compile `input.equals(\"hello\")`"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "Invoking an instance method on a null reference fails at runtime.",
+    "explanation": "Because the literal \"hello\" is guaranteed non-null, \"hello\".equals(null) cleanly returns false, avoiding a NullPointerException."
+  },
+  {
+    "id": "java-02",
+    "category": "java-fullstack",
+    "difficulty": "Easy",
+    "question": "Which Java keyword ensures a variable's writes are immediately visible across threads without acquiring a full `synchronized` lock?",
+    "options": [
+      "transient",
+      "volatile",
+      "final",
+      "native"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "It prevents threads from caching stale copies of a field in CPU registers.",
+    "explanation": "Declaring a field volatile guarantees visibility and ordering (happens-before) across threads, though compound operations like count++ still require atomics or locks."
+  },
+  {
+    "id": "java-03",
+    "category": "java-fullstack",
+    "difficulty": "Easy",
+    "question": "What does a Java `Stream` intermediate operation like `.filter(...)` or `.map(...)` do before a terminal operation is invoked?",
+    "codeSnippet": "Stream<String> s = list.stream()\n    .filter(x -> x.length() > 3)\n    .map(String::toUpperCase);",
+    "options": [
+      "Executes immediately in parallel on ForkJoinPool",
+      "Nothing yet—intermediate operations are lazy and only execute when a terminal operation runs",
+      "Modifies the underlying `list` in place",
+      "Materializes a new `ArrayList` after each chained step"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "Nothing is processed until `.collect()`, `.forEach()`, or `.count()` is called.",
+    "explanation": "Java Streams are lazy: intermediate operations build a pipeline and only process elements one-by-one when a terminal operation triggers evaluation."
+  },
+  {
+    "id": "java-04",
+    "category": "java-fullstack",
+    "difficulty": "Medium",
+    "question": "In Java, if you override `equals()` on a domain class used as a `HashMap` key without overriding `hashCode()`, what bug occurs?",
+    "options": [
+      "The JVM throws ClassCastException during insertion",
+      "Two logically equal objects may hash to different buckets, so `map.get(equalKey)` returns `null`",
+      "All keys automatically sort in alphabetical order",
+      "HashMap converts into a synchronized Hashtable"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "HashMap inspects `hashCode()` first to pick the bucket before calling `equals()`.",
+    "explanation": "Java's contract requires equal objects to produce identical hash codes. Otherwise, HashMap looks in the wrong bucket and fails to find the matching key."
+  },
+  {
+    "id": "java-05",
+    "category": "java-fullstack",
+    "difficulty": "Medium",
+    "question": "Why do Spring Boot and backend APIs use a database connection pool like HikariCP instead of opening a new TCP/DB connection per HTTP request?",
+    "options": [
+      "SQL databases only allow one query per TCP connection lifetime",
+      "Establishing TCP + TLS + DB auth handshakes per request adds heavy latency and exhausts DB process limits",
+      "Connection pools automatically encrypt SQL queries into GraphQL",
+      "JDBC drivers cannot execute prepared statements without a pool"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "Think about handshake overhead and max concurrent connections under traffic spikes.",
+    "explanation": "Reusing pre-authenticated connections eliminates per-request handshake overhead and caps active DB connections to protect database stability."
+  },
+  {
+    "id": "java-06",
+    "category": "java-fullstack",
+    "difficulty": "Medium",
+    "question": "What causes the classic 'N+1 query problem' in ORM frameworks like Hibernate / JPA?",
+    "options": [
+      "Using composite primary keys instead of UUIDs",
+      "Fetching N parent entities in 1 query, then lazily executing N separate queries for each parent's child collection",
+      "Running database migrations before application startup",
+      "Enabling read-only transactions on GET endpoints"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "Imagine loading 50 orders and firing 50 extra SQL queries inside a loop to read each order's items.",
+    "explanation": "Lazy loading associations inside loops triggers one extra query per parent row. Solving it typically uses JOIN FETCH, entity graphs, or batch fetching."
+  },
+  {
+    "id": "java-07",
+    "category": "java-fullstack",
+    "difficulty": "Medium",
+    "question": "In Spring's `@Transactional` annotation, what happens by default when a method throws an unchecked `RuntimeException` vs. a checked `IOException`?",
+    "options": [
+      "Both automatically roll back the database transaction",
+      "RuntimeException triggers rollback by default, whereas checked exceptions commit unless `rollbackFor` is specified",
+      "Checked exceptions roll back while RuntimeExceptions commit",
+      "Neither rolls back without manual EntityManager calls"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "Spring follows EJB convention: unchecked exceptions roll back, checked exceptions do not unless configured.",
+    "explanation": "By default, Spring rolls back on RuntimeException and Error, while checked exceptions do not trigger rollback unless `@Transactional(rollbackFor = Exception.class)` is set."
+  },
+  {
+    "id": "java-08",
+    "category": "java-fullstack",
+    "difficulty": "Hard",
+    "question": "In the JVM, why does Spring `@Transactional` fail to intercept when a method inside a bean calls another `@Transactional` method on `this` directly?",
+    "codeSnippet": "@Service\npublic class OrderService {\n  public void placeOrder() { this.saveAudit(); }\n  @Transactional(propagation = Propagation.REQUIRES_NEW)\n  public void saveAudit() { ... }\n}",
+    "options": [
+      "Java prohibits private or public self-calls inside Spring beans",
+      "Self-invocation bypasses the Spring AOP proxy wrapper, so the transaction interceptor never runs",
+      "REQUIRES_NEW only works on controller classes",
+      "The JVM inlines `this` calls at compile time and strips annotations"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "Spring applies `@Transactional` by wrapping the bean in a dynamic proxy.",
+    "explanation": "External callers enter through the Spring proxy, which opens/manages the transaction. Calling `this.saveAudit()` invokes the raw target method directly, bypassing the proxy."
+  },
+  {
+    "id": "java-09",
+    "category": "java-fullstack",
+    "difficulty": "Hard",
+    "question": "What major advantage do Java 21 Virtual Threads (Project Loom) offer over traditional platform threads for high-concurrency backend services?",
+    "options": [
+      "They execute CPU-intensive math 10x faster per core",
+      "Millions of lightweight virtual threads can block on I/O without pinning scarce OS kernel threads",
+      "They eliminate garbage collection pauses completely",
+      "They bypass TCP socket limits in the Linux kernel"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "Consider what happens to OS threads when thousands of blocking JDBC or HTTP calls wait on responses.",
+    "explanation": "Virtual threads are managed by the JVM and unmount from carrier OS threads during blocking I/O, enabling thread-per-request simplicity at massive scale."
+  },
+  {
+    "id": "java-10",
+    "category": "java-fullstack",
+    "difficulty": "Hard",
+    "question": "When designing an idempotent payment API endpoint (`POST /v1/charges`), what mechanism safely prevents duplicate charges during client network retries?",
+    "options": [
+      "Returning HTTP 304 Not Modified on all POST requests",
+      "Requiring a client-generated `Idempotency-Key` header stored atomically with the first request's outcome",
+      "Setting `Cache-Control: public, max-age=3600` on the POST response",
+      "Using HTTP Basic Auth instead of Bearer tokens"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "The server needs a unique per-operation token from the client to recognize retries.",
+    "explanation": "Storing the client's Idempotency-Key alongside the transaction result lets the server safely replay the original response on retries instead of charging twice."
+  },
+
+  {
+    "id": "tech-01",
+    "category": "general-tech",
+    "difficulty": "Easy",
+    "question": "Which protocol resolves human-readable domain names like `api.example.org` into numeric IP addresses?",
+    "options": [
+      "DHCP",
+      "DNS",
+      "SMTP",
+      "SSH"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "Think of it as the internet's phonebook.",
+    "explanation": "The Domain Name System (DNS) translates hostnames into IP addresses, whereas DHCP leases local IPs and SSH provides encrypted remote shells."
+  },
+  {
+    "id": "tech-02",
+    "category": "general-tech",
+    "difficulty": "Easy",
+    "question": "In Git, what is the practical difference between `git fetch` and `git pull`?",
+    "options": [
+      "`git fetch` discards uncommitted changes while `git pull` stashes them",
+      "`git fetch` downloads remote commits without altering your working branch, while `git pull` fetches and merges/rebases them",
+      "`git pull` works only over SSH while `git fetch` requires HTTPS",
+      "`git fetch` creates a new branch automatically"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "One only updates remote-tracking refs like `origin/main`; the other integrates changes right away.",
+    "explanation": "git fetch safely updates remote-tracking branches so you can inspect changes before merging, while git pull runs fetch followed immediately by merge or rebase."
+  },
+  {
+    "id": "tech-03",
+    "category": "general-tech",
+    "difficulty": "Easy",
+    "question": "How does symmetric encryption differ from asymmetric (public-key) encryption?",
+    "options": [
+      "Symmetric encryption uses one shared secret key for both encryption and decryption",
+      "Symmetric encryption uses a public key to encrypt and a separate private key to decrypt",
+      "Symmetric encryption cannot be reversed back into plaintext",
+      "Symmetric encryption works only inside web browsers"
+    ],
+    "correctAnswerIndex": 0,
+    "hint": "Algorithms like AES rely on both parties possessing the same key.",
+    "explanation": "Symmetric ciphers (like AES-GCM) share one secret key for speed, whereas asymmetric cryptography (like RSA/ECDH) uses linked public/private key pairs."
+  },
+  {
+    "id": "tech-04",
+    "category": "general-tech",
+    "difficulty": "Medium",
+    "question": "In relational database ACID transactions, what does Isolation guarantee?",
+    "options": [
+      "Data is replicated across at least three regions",
+      "Concurrent transactions execute without exposing inconsistent intermediate states to one another",
+      "Every table automatically gets a B-Tree primary index",
+      "Logs are flushed to SSD after every single SELECT query"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "Think about two simultaneous bank transfers reading and writing the same account balance.",
+    "explanation": "Isolation prevents concurrent transactions from corrupting each other's view via dirty reads or lost updates, governed by isolation levels like Read Committed or Serializable."
+  },
+  {
+    "id": "tech-05",
+    "category": "general-tech",
+    "difficulty": "Medium",
+    "question": "Why do Linux containers (Docker) start in milliseconds and use far less memory than traditional virtual machines?",
+    "options": [
+      "Containers translate binaries directly to GPU shaders",
+      "Containers share the host OS kernel using namespaces and cgroups instead of booting a full guest OS",
+      "Containers run without any memory isolation",
+      "Containers bypass Linux file permissions"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "VMs virtualize hardware and boot an entire kernel; containers isolate processes on one kernel.",
+    "explanation": "Linux namespaces isolate process trees, networking, and filesystems while cgroups cap CPU/RAM—avoiding hypervisor and guest OS boot overhead."
+  },
+  {
+    "id": "tech-06",
+    "category": "general-tech",
+    "difficulty": "Medium",
+    "question": "Which HTTP method is defined as idempotent—so sending the exact same request multiple times leaves server state identical to sending it once?",
+    "options": [
+      "POST",
+      "PUT",
+      "CONNECT",
+      "Every HTTP method is idempotent"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "Replacing a resource at a known URI gives the same final state whether done once or five times.",
+    "explanation": "PUT replaces the target resource with the supplied representation, making repeated identical calls idempotent, whereas POST typically creates new resources."
+  },
+  {
+    "id": "tech-07",
+    "category": "general-tech",
+    "difficulty": "Medium",
+    "question": "Why should authentication systems add a unique cryptographic salt before hashing each user's password?",
+    "options": [
+      "So administrators can decrypt forgotten passwords on request",
+      "So identical passwords produce distinct hashes, defeating precomputed rainbow tables and duplicate detection",
+      "To shorten bcrypt hashes to 16 bytes",
+      "To skip TLS encryption on login forms"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "What happens if two users choose the exact same common password?",
+    "explanation": "A unique per-user random salt ensures even identical passwords hash differently, forcing attackers to crack each account individually rather than using precomputed tables."
+  },
+  {
+    "id": "tech-08",
+    "category": "general-tech",
+    "difficulty": "Hard",
+    "question": "Under the CAP theorem, when a network partition splits a distributed database, what trade-off must the system choose between?",
+    "options": [
+      "Encryption vs. Compression",
+      "Consistency (linearizable latest reads) vs. Availability (every non-failing node responds)",
+      "Horizontal scaling vs. Vertical scaling",
+      "SQL schemas vs. JSON documents"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "Partition tolerance (P) is mandatory in real networks—so you pick between C and A.",
+    "explanation": "During a partition, nodes cannot sync writes; a CP store refuses potentially stale operations to preserve consistency, while an AP store keeps serving responses."
+  },
+  {
+    "id": "tech-09",
+    "category": "general-tech",
+    "difficulty": "Hard",
+    "question": "Why does IEEE 754 floating-point arithmetic evaluate `0.1 + 0.2 === 0.3` as `false`?",
+    "codeSnippet": "console.log(0.1 + 0.2); // 0.30000000000000004",
+    "options": [
+      "JavaScript rounds floats to two decimal places lazily",
+      "0.1 and 0.2 are infinite repeating binary fractions that cannot be represented exactly in base-2 floats",
+      "CPUs use random jitter on floating-point division",
+      "Strict equality `===` compares object references for numbers"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "Just like 1/3 repeats forever in base 10 (0.333...), 1/10 repeats forever in binary.",
+    "explanation": "Base-2 IEEE 754 64-bit floats approximate 0.1 and 0.2 to the nearest binary fraction, and their rounded sum differs slightly from the nearest binary representation of 0.3."
+  },
+  {
+    "id": "tech-10",
+    "category": "general-tech",
+    "difficulty": "Hard",
+    "question": "What does the TCP three-way handshake (`SYN`, `SYN-ACK`, `ACK`) accomplish before application payloads are sent?",
+    "options": [
+      "Negotiates TLS 1.3 cipher suites and verifies X.509 certificates",
+      "Synchronizes initial sequence numbers and confirms bidirectional reachability between client and server",
+      "Caches DNS A-records across BGP backbone routers",
+      "Reserves guaranteed bandwidth across intermediate switches"
+    ],
+    "correctAnswerIndex": 1,
+    "hint": "Both sides need to prove they can send and receive and agree on packet ordering numbers.",
+    "explanation": "The SYN / SYN-ACK / ACK exchange establishes initial sequence numbers in both directions and verifies two-way connectivity before TCP data transfer begins."
+  }
+]
